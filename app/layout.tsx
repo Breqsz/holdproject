@@ -40,6 +40,7 @@ export const metadata: Metadata = {
     locale: 'pt_BR',
     type: 'website',
   },
+  verification: { google: '_uiTOhsgaIFHCgpQ4BfLYKPMbaUK_HoVRoC5uMq2_9U' },
   alternates: { canonical: '/' },
 }
 
