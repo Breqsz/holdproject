@@ -26,11 +26,11 @@ const satisfy = Satisfy({
 export const metadata: Metadata = {
   metadataBase: new URL('https://holdcorretora.com'),
   title: {
-    default: 'Hold Corretora — Consultoria especializada em consórcios',
+    default: 'HOLD CORRETORA | Planos de Saúde, Seguros, Consórcios e Soluções Financeiras',
     template: '%s · Hold Corretora',
   },
   description:
-    'Consultoria estratégica em consórcios, seguros, saúde e investimentos. +19 anos de experiência em Uberlândia, MG.',
+    'Consultoria especializada em proteção e planejamento patrimonial. Mais de 19 anos de atuação e acesso a mais de 60 parceiros. Atendimento em Uberlândia e on-line em todo o Brasil.',
   keywords: ['consórcio', 'consultoria', 'seguros', 'saúde', 'investimentos', 'Uberlândia', 'Hold Corretora'],
   openGraph: {
     title: 'Hold Corretora',
