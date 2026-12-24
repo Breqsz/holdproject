@@ -187,7 +187,7 @@ export default function Footer() {
                 <IconFacebook size={16} />
               </a>
               <a
-                href="https://www.linkedin.com/in/holdcorretora"
+                href="https://www.linkedin.com/company/holdcorretora/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
