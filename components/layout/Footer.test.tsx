@@ -68,7 +68,7 @@ describe('Footer', () => {
   it('renders three social icon links with aria-labels', () => {
     expect(screen.getByRole('link', { name: 'Instagram' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Facebook' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'LinkedIn' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/company/holdcorretora/')
   })
 
   it('renders the WhatsApp contact link and location', () => {

@@ -11,15 +11,19 @@ import RootLayout, { metadata } from '@/app/layout'
 describe('RootLayout', () => {
   it('exports SEO metadata with title template and canonical url', () => {
     expect(metadata.title).toEqual({
-      default: 'Hold Corretora — Consultoria especializada em consórcios',
+      default: 'HOLD CORRETORA | Planos de Saúde, Seguros, Consórcios e Soluções Financeiras',
       template: '%s · Hold Corretora',
     })
-    expect(metadata.alternates?.canonical).toBe('/')
+    expect(metadata.metadataBase?.origin).toBe('https://www.holdcorretora.com')
+    expect(metadata.alternates?.canonical).toBe('https://www.holdcorretora.com/')
+    expect(metadata.description).toBe('Consultoria especializada em proteção e planejamento patrimonial. Mais de 19 anos de atuação e acesso a mais de 60 parceiros. Atendimento em Uberlândia e on-line em todo o Brasil.')
+    expect(metadata.verification?.google).toBeTruthy()
   })
 
   it('exposes openGraph metadata', () => {
     expect(metadata.openGraph?.siteName).toBe('Hold Corretora')
     expect(metadata.openGraph?.locale).toBe('pt_BR')
+    expect(metadata.openGraph && 'url' in metadata.openGraph ? metadata.openGraph.url : undefined).toBe('https://www.holdcorretora.com/')
   })
 
   it('is a function component (renders the html shell)', () => {

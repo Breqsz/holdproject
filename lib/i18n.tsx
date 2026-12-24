@@ -24,22 +24,21 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const stored = window.localStorage.getItem(STORAGE_KEY)
-      if (stored === 'pt' || stored === 'en') {
-        setLocaleState(stored)
-        return
-      }
-      const nav = window.navigator.language?.slice(0, 2).toLowerCase()
-      if (nav === 'en') setLocaleState('en')
+      // Português é o padrão. Só restauramos uma escolha explícita do visitante.
+      if (stored === 'pt' || stored === 'en') setLocaleState(stored)
     } catch {
       /* localStorage unavailable — ignore */
     }
   }, [])
 
+  useEffect(() => {
+    document.documentElement.lang = locale === 'pt' ? 'pt-BR' : 'en'
+  }, [locale])
+
   function setLocale(next: Locale) {
     setLocaleState(next)
     try {
       window.localStorage.setItem(STORAGE_KEY, next)
-      document.documentElement.lang = next === 'pt' ? 'pt-BR' : 'en'
     } catch {
       /* ignore */
     }

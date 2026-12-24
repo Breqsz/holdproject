@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Outfit, Satisfy } from 'next/font/google'
 import './globals.css'
 import { LocaleProvider } from '@/lib/i18n'
+import { SITE_URL } from '@/lib/seo'
 import { AudienceProvider } from '@/lib/audience'
 import { Toaster } from 'sonner'
 import CardNav from '@/components/layout/CardNav'
@@ -24,7 +25,7 @@ const satisfy = Satisfy({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://holdcorretora.com'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'HOLD CORRETORA | Planos de Saúde, Seguros, Consórcios e Soluções Financeiras',
     template: '%s · Hold Corretora',
@@ -35,13 +36,13 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Hold Corretora',
     description: 'Estratégia, planejamento e acompanhamento: consórcios, seguros, saúde e investimentos.',
-    url: 'https://holdcorretora.com',
+    url: `${SITE_URL}/`,
     siteName: 'Hold Corretora',
     locale: 'pt_BR',
     type: 'website',
   },
   verification: { google: '_uiTOhsgaIFHCgpQ4BfLYKPMbaUK_HoVRoC5uMq2_9U' },
-  alternates: { canonical: '/' },
+  alternates: { canonical: `${SITE_URL}/` },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
