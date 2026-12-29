@@ -135,7 +135,7 @@
 
   "testimonials.eyebrow": "Pessoas que confiaram em nós",
   "testimonials.title": "O que nossos clientes dizem",
-  "testimonials.googleBadge": "4,9 ★ · 39 avaliações no Google",
+  "testimonials.googleBadge": "4,9 ★ · 55 avaliações no Google",
   "testimonials.googleHref": "https://www.google.com/search?q=HOLD+SEGUROS+uberlandia",
   "testimonials.role": "Google review",
 
@@ -599,8 +599,8 @@
   "invest.form.introBody": "Trinta minutos. Cenário atual, objetivos, restrições. Sem promessa de venda.",
 
 
-  "saudeV2.hero.title.prefix": "Soluções em saúde estruturadas com estratégia, análise e acompanhamento consultivo.",
-  "saudeV2.hero.subtitle": "A HOLD conecta pessoas, famílias e empresas às soluções em saúde mais adequadas para cada perfil, necessidade e momento.",
+  "saudeV2.hero.title.prefix": "Planos de Saúde em Uberlândia para Pessoas, Famílias e Empresas",
+  "saudeV2.hero.subtitle": "Consultoria especializada em planos de saúde e odontológicos, com análise personalizada de operadoras, redes de atendimento, coberturas e condições de contratação para cada perfil.",
   "saudeV2.hero.cta.wa": "Fale com um especialista",
   "saudeV2.hero.cta.wa.aria": "Falar no WhatsApp",
   "saudeV2.hero.assurance": "Atendimento para famílias, MEI e empresas.",
@@ -762,8 +762,8 @@
   "saudeV2.cta.form.introTitle": "Falar com especialista",
   "saudeV2.cta.form.introBody": "Conta seu cenário, perfil, modalidade, momento. Voltamos com a alternativa mais adequada.",
 
-  "segurosV2.hero.title.prefix": "Proteção completa para você, sua família, seu patrimônio e sua empresa.",
-  "segurosV2.hero.subtitle": "Com mais de 19 anos de experiência, analisamos diferentes seguradoras para encontrar a cobertura ideal, com equilíbrio entre proteção, custo e atendimento.",
+  "segurosV2.hero.title.prefix": "Corretora de Seguros em Uberlândia | Proteção Pessoal e Patrimonial",
+  "segurosV2.hero.subtitle": "Consultoria especializada em seguros para pessoas, famílias, patrimônios e empresas, com soluções personalizadas em todos os segmentos, análise de riscos e acompanhamento na contratação e no pós-venda.",
   "segurosV2.hero.cta.wa": "Fale com um especialista",
   "segurosV2.hero.cta.wa.aria": "Fale com um especialista",
   "segurosV2.hero.wa.message": "Olá! Quero falar com um especialista da Hold sobre seguros.",
@@ -860,10 +860,10 @@
   "segurosV2.cta.form.introTitle": "Pedir uma cotação",
   "segurosV2.cta.form.introBody": "Comparamos seguradoras e voltamos com a melhor opção em poucas horas.",
 
-  "consorciosV2.hero.title.line1": "Consórcio",
-  "consorciosV2.hero.title.line2": "Planos para construir",
-  "consorciosV2.hero.title.line3": "Estratégias para crescer",
-  "consorciosV2.hero.subtitle": "O consórcio é mais que aquisição. É planejamento, é patrimônio, é liberdade.",
+  "consorciosV2.hero.title.line1": "Consórcios",
+  "consorciosV2.hero.title.line2": "em Uberlândia |",
+  "consorciosV2.hero.title.line3": "Planejamento e Alavancagem Patrimonial",
+  "consorciosV2.hero.subtitle": "Consultoria especializada em consórcios para aquisição de imóveis, veículos, máquinas e equipamentos, renovação de ativos e estratégias patrimoniais para pessoas, empresas e investidores.",
   "consorciosV2.hero.cta.wa": "Simular cota",
   "consorciosV2.hero.assurance": "Parceira com as melhores administradoras do mercado.",
   "consorciosV2.hero.image.alt": "Planejamento patrimonial por consórcio na Hold Corretora",
@@ -942,8 +942,8 @@
   "consorciosV2.cta.form.introTitle": "Simular um consórcio",
   "consorciosV2.cta.form.introBody": "Conte seu objetivo e devolvemos uma simulação personalizada com estratégia de contemplação.",
 
-  "investimentosV2.hero.title.prefix": "Crédito inteligente para empresas que precisam crescer com segurança.",
-  "investimentosV2.hero.subtitle": "Estruturamos soluções financeiras personalizadas para ampliar liquidez, fortalecer o fluxo de caixa e apoiar o crescimento das empresas, contando com parceiros especializados e reconhecidos pelo mercado.",
+  "investimentosV2.hero.title.prefix": "Soluções Financeiras e Crédito em Uberlândia",
+  "investimentosV2.hero.subtitle": "Consultoria especializada em soluções de crédito para pessoas e empresas, com análise de alternativas conforme suas necessidades, objetivos e capacidade financeira.",
   "investimentosV2.hero.cta.wa": "Fale com um especialista",
   "investimentosV2.hero.wa.message": "Olá! Quero falar com um especialista da Hold sobre soluções financeiras.",
   "investimentosV2.hero.assurance": "Análise consultiva com parceiros especializados no mercado financeiro.",
