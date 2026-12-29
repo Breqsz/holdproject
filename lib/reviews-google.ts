@@ -1,7 +1,7 @@
 /**
  * Real Google reviews for HOLD - Consórcios, Seguros e Planos de Saúde
  * Source: https://www.google.com/search?q=HOLD+SEGUROS+uberlandia
- * Aggregated rating: 4.9 / 39 reviews
+ * Aggregated rating: 4.9 / 55 reviews
  *
  * Curated subset selected by:
  *   - completeness of text (skip empty review entries)
@@ -60,7 +60,7 @@ export const googleReviews: GoogleReview[] = [
 
 export const googleSummary = {
   rating: 4.9,
-  count: 39,
+  count: 55,
   href: 'https://www.google.com/search?q=HOLD+SEGUROS+uberlandia#lrd=0x94a44501a8679115:0x231b333094479e8d,1,,,,',
   writeHref: 'https://www.google.com/search?q=HOLD+SEGUROS+uberlandia#lrd=0x94a44501a8679115:0x231b333094479e8d,3,,,,',
 } as const
