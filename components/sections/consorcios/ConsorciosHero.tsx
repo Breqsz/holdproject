@@ -90,25 +90,25 @@ export default function ConsorciosHero() {
         {t('consorciosV2.hero.eyebrow')}
       </div>
 
-      <div className="relative z-10 flex w-full px-6 pt-5 pb-14 md:absolute md:inset-0 md:min-h-[100dvh] md:items-center md:px-10 md:pt-20 md:pb-20 lg:pl-16 xl:pl-24 lg:pr-8 lg:py-24">
+      <div className="relative z-10 flex w-full px-6 pt-5 pb-14 md:min-h-[100dvh] md:items-center md:px-10 md:pt-20 md:pb-20 lg:pl-16 xl:pl-24 lg:pr-8 lg:py-24">
         <div className="w-full max-w-[640px]">
           <Reveal delay={0.08}>
-            <h1 className="text-display text-white text-pretty leading-[1.04]">
+            <h1 className="text-display text-white [text-wrap:balance] [overflow-wrap:anywhere] leading-[1.04]">
               <span
                 className="block font-bold uppercase tracking-tight"
-                style={{ fontSize: 'clamp(2.5rem, 5.5vw, 4rem)' }}
+                style={{ fontSize: 'clamp(2rem, 5vw, 3.75rem)' }}
               >
                 {t('consorciosV2.hero.title.line1')}
-              </span>
+              </span>{' '}
               <span
                 className="block font-semibold uppercase tracking-tight text-white/95"
                 style={{ fontSize: 'clamp(1.35rem, 2.8vw, 2.1rem)' }}
               >
                 {t('consorciosV2.hero.title.line2')}
-              </span>
+              </span>{' '}
               <span
                 className="block mt-1.5 text-[#d2a866]"
-                style={{ fontFamily: 'var(--font-script)', fontSize: 'clamp(1.75rem, 3.6vw, 2.8rem)' }}
+                style={{ fontFamily: 'var(--font-script)', fontSize: 'clamp(1.6rem, 3vw, 2.4rem)' }}
               >
                 {t('consorciosV2.hero.title.line3')}
               </span>
