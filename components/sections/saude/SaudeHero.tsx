@@ -120,7 +120,7 @@ export default function SaudeHero() {
       </div>
 
       {/* Text content */}
-      <div className="relative z-10 flex w-full px-6 pt-5 pb-14 md:absolute md:inset-0 md:min-h-[100dvh] md:items-center md:px-10 md:pt-20 md:pb-20 lg:pl-16 xl:pl-24 lg:pr-8 lg:py-24">
+      <div className="relative z-10 flex w-full px-6 pt-5 pb-14 md:min-h-[100dvh] md:items-center md:px-10 md:pt-20 md:pb-20 lg:pl-16 xl:pl-24 lg:pr-8 lg:py-24">
         <div className="w-full max-w-[640px]">
           {/* Mobile inline chip — above title */}
           <div className="md:hidden mb-4 flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.24em] text-white/90">
@@ -132,8 +132,8 @@ export default function SaudeHero() {
 
           <Reveal delay={0.08}>
             <h1
-              className="text-display text-white text-pretty"
-              style={{ fontSize: 'clamp(1.85rem, 4vw, 3.25rem)' }}
+              className="text-display text-white [text-wrap:balance] [overflow-wrap:anywhere]"
+              style={{ fontSize: 'clamp(1.75rem, 3.8vw, 3.125rem)' }}
             >
               {t('saudeV2.hero.title.prefix')}
             </h1>
