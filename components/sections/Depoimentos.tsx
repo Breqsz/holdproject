@@ -6,7 +6,7 @@ import { motion } from 'framer-motion'
 import { Star, ArrowLeft, ArrowRight } from 'lucide-react'
 import useEmblaCarousel from 'embla-carousel-react'
 import { useLocale } from '@/lib/i18n'
-import { googleReviews, googleSummary } from '@/lib/reviews-google'
+import { googleReviews as fallback, googleSummary } from '@/lib/reviews-google'
 import GoogleGIcon from '@/components/icons/GoogleGIcon'
 
 const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as [number, number, number, number]
@@ -20,6 +20,25 @@ const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.1 } } 
 
 export default function Depoimentos() {
   const { t } = useLocale()
+  type Card = { name: string; text: string; rating: number; author?: string; url?: string }
+  const [live, setLive] = useState<{ rating: number; count: number; reviews: Card[]; url?: string } | null>(null)
+  const googleReviews: Card[] = live?.reviews.length ? live.reviews : fallback
+  const summary = live ?? googleSummary
+  useEffect(() => {
+    const section = document.getElementById('depoimentos')
+    if (!section || !('IntersectionObserver' in window)) return
+    const controller = new AbortController()
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      observer.disconnect()
+      fetch('/api/avaliacoes/', { signal: controller.signal, cache: 'no-store' })
+        .then(res => res.status === 200 ? res.json() : null)
+        .then(data => { if (data && Array.isArray(data.reviews)) setLive(data) })
+        .catch(() => {})
+    }, { rootMargin: '350px' })
+    observer.observe(section)
+    return () => { observer.disconnect(); controller.abort() }
+  }, [])
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: 'start' })
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [scrollSnaps, setScrollSnaps] = useState<number[]>([])
@@ -75,19 +94,19 @@ export default function Depoimentos() {
             {/* Google badge + write review */}
             <motion.div variants={fadeUp} className="mt-5 flex flex-wrap items-center gap-3">
               <a
-                href={googleSummary.href}
+                href={live?.url || googleSummary.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 rounded-full bg-[#07162a]/[0.04] ring-1 ring-[#07162a]/10 px-4 py-2 hover:ring-[#07162a]/25 transition-colors"
-                aria-label={t('testimonials.googleBadge')}
+                aria-label={live ? live.rating.toString().replace('.', ',') + ' ★ · ' + live.count + ' ' + t('testimonials.reviewCount') : t('testimonials.googleBadge')}
               >
                 <GoogleGIcon size={18} />
                 <span className="flex items-center gap-1.5 text-[#fbbf24] tabular text-sm font-bold">
-                  {googleSummary.rating.toString().replace('.', ',')}
+                  {summary.rating.toString().replace('.', ',')}
                   <Star size={14} fill="#fbbf24" color="#fbbf24" />
                 </span>
                 <span className="text-[#07162a]/55 text-xs">
-                  · {googleSummary.count} {t('testimonials.reviewCount')}
+                  · {summary.count} {t('testimonials.reviewCount')}
                 </span>
               </a>
 
@@ -142,9 +161,9 @@ export default function Depoimentos() {
         >
           <div className="overflow-hidden" ref={emblaRef}>
             <div className="flex gap-5">
-              {googleReviews.map((item) => (
+              {googleReviews.map((item, index) => (
                 <div
-                  key={item.name}
+                  key={item.name + index}
                   className="flex-[0_0_100%] sm:flex-[0_0_calc(50%-10px)] lg:flex-[0_0_calc(50%-10px)] min-w-0"
                 >
                   <div className="rounded-2xl bg-white ring-1 ring-[#07162a]/[0.08] p-7 md:p-9 h-full flex flex-col gap-5">
@@ -156,7 +175,7 @@ export default function Depoimentos() {
                     </div>
 
                     <p
-                      className="text-pretty text-[#07162a] leading-snug flex-1"
+                      className="text-pretty text-[#07162a] leading-snug flex-1 break-words max-h-64 overflow-y-auto"
                       style={{
                         fontSize: 'clamp(1rem, 1.4vw, 1.15rem)',
                         letterSpacing: '-0.005em',
@@ -167,10 +186,10 @@ export default function Depoimentos() {
 
                     <div>
                       <div className="rule-accent h-px w-10 mb-4 opacity-60" />
-                      <p className="text-[#07162a] font-semibold text-sm">{item.name}</p>
+                      <p className="text-[#07162a] font-semibold text-sm">{item.author ? <a href={item.author} target="_blank" rel="noopener noreferrer">{item.name}</a> : item.name}</p>
                       <p className="text-[#07162a]/50 text-[12.5px] sm:text-xs mt-0.5 inline-flex items-center gap-1.5">
                         <GoogleGIcon size={12} />
-                        {t('testimonials.role')}
+                        {live?.reviews.length ? <a href={item.url || live.url || googleSummary.href} target="_blank" rel="noopener noreferrer">Google Maps</a> : t('testimonials.role')}
                       </p>
                     </div>
                   </div>
