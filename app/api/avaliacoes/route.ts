@@ -7,6 +7,30 @@ type Review = {
   googleMapsUri?: string
 }
 
+// One shared, atomic counter across Vercel instances. Never call Places if unavailable.
+async function reserveLookup(): Promise<boolean> {
+  const url = process.env.HOLD_REDIS_REST_URL
+  const token = process.env.HOLD_REDIS_REST_TOKEN
+  if (!url || !token || !url.startsWith('https://')) return false
+  const month = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit',
+  }).format(new Date())
+  const script = `
+    local used = tonumber(redis.call('GET', KEYS[1]) or '0')
+    if used >= 900 then return 0 end
+    redis.call('INCR', KEYS[1])
+    redis.call('EXPIRE', KEYS[1], 3456000)
+    return 1
+  `
+  const response = await fetch(url, {
+    method: 'POST', cache: 'no-store', redirect: 'error',
+    signal: AbortSignal.timeout(2000),
+    headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+    body: JSON.stringify(['EVAL', script, '1', 'hold:places:' + month]),
+  })
+  return response.ok && (await response.json()).result === 1
+}
+
 export async function GET() {
   const key = process.env.GOOGLE_PLACES_API_KEY
   const place = process.env.GOOGLE_PLACE_ID
@@ -14,6 +38,7 @@ export async function GET() {
   const unavailable = () => new Response(null, { status: 204, headers })
   if (!key || !place) return unavailable()
   try {
+    if (!(await reserveLookup())) return unavailable()
     const res = await fetch('https://places.googleapis.com/v1/places/' + encodeURIComponent(place) + '?languageCode=pt-BR', {
       cache: 'no-store',
       signal: AbortSignal.timeout(4500),
